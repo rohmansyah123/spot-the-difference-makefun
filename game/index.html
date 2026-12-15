@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja di Pasar Malam — Spot the Difference</title>
+<meta name="description" content="Find every difference between two hand-drawn Indonesian scenes: a night market, a city park at dusk, and a harbour at dawn.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141021; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #3a2456 0%, rgba(58,36,86,0) 60%),
+      radial-gradient(900px 500px at 85% 110%, #57203c 0%, rgba(87,32,60,0) 55%),
+      #141021;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  #game {
+    display: block; touch-action: none; cursor: crosshair;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,214,150,.18);
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" tabindex="0"
+    aria-label="Senja di Pasar Malam, a spot the difference game. Click a difference in either picture, or move the magnifier with the arrow keys and press Enter to mark it."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
